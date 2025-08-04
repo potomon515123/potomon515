@@ -683,9 +683,11 @@ public class ZonePlugin extends JavaPlugin {
         // Buscar el mensaje en messages.yml
         String message = null;
         String prefix = messages.getString("prefix", "&x&4&1&A&B&F&F&lR&x&3&9&A&6&F&D&lO&x&3&2&A&2&F&A&lO&x&2&A&9&D&F&8&lM&x&2&F&A&3&F&F&lS&x&2&F&A&3&F&F&l &7» ");
-        
-        // DEBUG: Verificar que el prefix se lea correctamente
-        if (isDebugEnabled()) {
+
+        // BUGFIX: Solo mostrar debug si es para mensajes específicos, no para placeholders
+        boolean shouldDebug = isDebugEnabled() && !key.startsWith("placeholder.");
+
+        if (shouldDebug) {
             debugLog("message-system", "Prefix cargado: '" + prefix + "'");
         }
 
@@ -700,7 +702,8 @@ public class ZonePlugin extends JavaPlugin {
                 "barrier." + key,
                 "admin." + key,
                 "error." + key,
-                "command." + key
+                "command." + key,
+                "teamRoom." + key  // NUEVO: Añadido para mensajes de team rooms
         };
 
         // Buscar en messages.yml primero
@@ -712,8 +715,8 @@ public class ZonePlugin extends JavaPlugin {
         // Si no se encuentra, usar un mensaje predeterminado
         if (message == null) {
             message = getDefaultMessage(key);
-            // DEBUG: Avisar cuando no se encuentra un mensaje
-            if (isDebugEnabled()) {
+            // BUGFIX: Solo avisar para mensajes importantes, no placeholders
+            if (shouldDebug) {
                 debugLog("message-system", "Mensaje no encontrado para clave '" + key + "', usando predeterminado: '" + message + "'");
             }
         }
@@ -727,8 +730,8 @@ public class ZonePlugin extends JavaPlugin {
             allPlaceholders.putAll(placeholders);
         }
 
-        // DEBUG: Mostrar mensaje antes y después del reemplazo
-        if (isDebugEnabled()) {
+        // BUGFIX: Solo debug para mensajes reales, no placeholders
+        if (shouldDebug) {
             debugLog("message-system", "Procesando mensaje '" + key + "': " + message);
             debugLog("message-system", "Placeholders disponibles: " + allPlaceholders);
         }
@@ -739,8 +742,8 @@ public class ZonePlugin extends JavaPlugin {
             message = message.replace("%" + entry.getKey() + "%", entry.getValue());
         }
 
-        // DEBUG: Mostrar mensaje final
-        if (isDebugEnabled()) {
+        // BUGFIX: Solo debug para mensajes reales
+        if (shouldDebug) {
             debugLog("message-system", "Mensaje final: " + message);
         }
 

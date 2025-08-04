@@ -63,53 +63,47 @@ public class NormalTeamRoomListener implements Listener {
             }
         }
     }
-    
+
     /**
      * Maneja cuando un jugador entra a una room de equipos
      */
     private void handlePlayerEnterRoom(Player player, NormalTeamRoom room, PlayerMoveEvent event) {
         UUID uuid = player.getUniqueId();
-        
+
         // Verificar si hay espacio
         if (room.getTotalPlayers() >= room.getMaxTotalPlayers()) {
             handleRoomOverflow(player, room, event);
             return;
         }
-        
+
         // Intentar añadir al jugador
         if (room.addPlayer(uuid)) {
             playerRoomMap.put(uuid, room);
-            
+
             // Mensaje de entrada
             int playerTeam = room.getPlayerTeam(uuid);
             Map<String, String> placeholders = new HashMap<>();
             placeholders.put("room", room.getName());
             placeholders.put("team", "Equipo " + playerTeam);
-            
-                    String message = plugin.getMessage("normalRoomEnter", placeholders);
-        player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
-        
-        // SONIDO: Reproducir sonido de entrada
-        player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1.0f, 1.0f);
-            
+
+            // BUGFIX: Usar el mensaje correcto según el tipo de room
+            String messageKey = "normalRoomEnter";
+            String message = plugin.getMessage(messageKey, placeholders);
+            player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+
+            // SONIDO: Reproducir sonido de entrada
+            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1.0f, 1.0f);
+
             // Debug log usando nuevo sistema
-            plugin.debugLog("teamAssignment", "Jugador " + player.getName() + " entró a room " + room.getName() + 
-                " (" + room.getRoomMode() + ") - Equipo " + playerTeam + 
-                " [Total: " + room.getTotalPlayers() + "/" + room.getMaxTotalPlayers() + "]");
-            
-            // Verificar si la room está lista para combate, ha pasado el cooldown Y los ganadores anteriores se fueron
+            plugin.debugLog("teamAssignment", "Jugador " + player.getName() + " entró a room " + room.getName() +
+                    " (" + room.getRoomMode() + ") - Equipo " + playerTeam +
+                    " [Total: " + room.getTotalPlayers() + "/" + room.getMaxTotalPlayers() + "]");
+
+            // Verificar si la room está lista para combate
             if (room.isReadyForBattle() && !room.isBarrierActive() && room.isCombatCooldownExpired() && room.canStartNewCombat()) {
                 plugin.debugLog("barriers", "Activando barrera en room " + room.getName() + " - Room completa y ganadores anteriores se fueron");
                 room.buildBarrier();
                 notifyRoomReady(room);
-            } else if (room.isReadyForBattle() && !room.isBarrierActive()) {
-                // Debug más específico sobre por qué no se activa
-                if (!room.isCombatCooldownExpired()) {
-                    plugin.debugLog("barriers", "Room " + room.getName() + " lista pero en cooldown post-combate");
-                } else if (!room.canStartNewCombat()) {
-                    plugin.debugLog("barriers", "Room " + room.getName() + " lista pero ganadores anteriores siguen presentes. " +
-                        room.getLastCombatDebugInfo());
-                }
             }
         }
     }
@@ -193,20 +187,21 @@ public class NormalTeamRoomListener implements Listener {
         
         plugin.getLogger().info("Room " + room.getName() + " (" + room.getRoomMode() + ") está lista para combate");
     }
-    
+
     /**
      * Inicia countdown para terminar el juego cuando solo queda un equipo
      */
     private void startEndGameCountdown(NormalTeamRoom room) {
         room.setCountdownRunning(true);
-        
-        int countdownTime = 10; // 10 segundos por defecto
-        
+
+        // BUGFIX: Usar el tiempo de configuración correcto para team rooms
+        int countdownTime = plugin.getConfig().getInt("normalTeamRooms.deathBarrierCooldown", 10);
+
         plugin.getLogger().info("Iniciando countdown de fin de juego para room " + room.getName());
-        
+
         new BukkitRunnable() {
             int counter = countdownTime;
-            
+
             @Override
             public void run() {
                 if (room.getTotalPlayers() == 0 || !room.isBarrierActive() || !room.onlyOneTeamRemains()) {
@@ -214,16 +209,17 @@ public class NormalTeamRoomListener implements Listener {
                     cancel();
                     return;
                 }
-                
+
                 if (counter > 0) {
-                    // Notificar countdown
+                    // Notificar countdown con el mensaje correcto
                     for (UUID uuid : room.getAllPlayers()) {
                         Player player = Bukkit.getPlayer(uuid);
                         if (player != null && player.isOnline()) {
                             Map<String, String> placeholders = new HashMap<>();
                             placeholders.put("time", String.valueOf(counter));
-                            
-                            String message = plugin.getMessage("deathBarrierCountdown", placeholders);
+
+                            // BUGFIX: Usar el mensaje correcto para team rooms
+                            String message = plugin.getMessage("teamRoomCountdown", placeholders);
                             player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
                         }
                     }
@@ -231,27 +227,28 @@ public class NormalTeamRoomListener implements Listener {
                 } else {
                     // Terminar el juego
                     room.removeBarrier();
-                    
+
                     // Determinar equipo ganador
                     int winnerTeam = room.determineWinner();
-                    
-                    // NUEVO: Marcar al equipo ganador para evitar reactivación inmediata
+
+                    // Marcar al equipo ganador
                     if (winnerTeam > 0) {
                         room.markTeamAsWinners(winnerTeam);
                     }
-                    
+
                     // Notificar ganador
                     for (UUID uuid : room.getAllPlayers()) {
                         Player player = Bukkit.getPlayer(uuid);
                         if (player != null && player.isOnline()) {
                             Map<String, String> placeholders = new HashMap<>();
                             placeholders.put("team", "Equipo " + winnerTeam);
-                            
+                            placeholders.put("room", room.getName());
+
                             String message = plugin.getMessage("teamWon", placeholders);
                             player.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
                         }
                     }
-                    
+
                     room.setCountdownRunning(false);
                     cancel();
                 }

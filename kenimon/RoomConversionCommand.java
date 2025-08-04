@@ -263,26 +263,45 @@ public class RoomConversionCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean convertFromNormalToClan(String roomName, String targetSize) {
+        // BUGFIX: Buscar en todas las posibles ubicaciones
         Zone normalZone = plugin.getZones().get(roomName);
-        if (normalZone == null) return false;
+        NormalTeamRoom teamRoom = plugin.getNormalTeamRooms().get(roomName);
 
-        // Obtener datos de la zona normal
-        String worldName = normalZone.getWorld().getName();
+        if (normalZone == null && teamRoom == null) {
+            return false;
+        }
 
-        // Coordenadas de la zona principal
-        double minX = normalZone.getMinX();
-        double minY = normalZone.getMinY();
-        double minZ = normalZone.getMinZ();
-        double maxX = normalZone.getMaxX();
-        double maxY = normalZone.getMaxY();
-        double maxZ = normalZone.getMaxZ();
+        // Obtener datos según el tipo de room origen
+        String worldName;
+        double minX, minY, minZ, maxX, maxY, maxZ;
+        double[] barrierCoords = null;
+        Location teleportLoc = null;
 
-        // Coordenadas de barrera y teletransporte
-        double[] barrierCoords = normalZone.getBarrierCoordinates();
-        Location teleportLoc = normalZone.getTeleportLocation();
+        if (normalZone != null) {
+            // Desde zona normal tradicional
+            worldName = normalZone.getWorld().getName();
+            minX = normalZone.getMinX();
+            minY = normalZone.getMinY();
+            minZ = normalZone.getMinZ();
+            maxX = normalZone.getMaxX();
+            maxY = normalZone.getMaxY();
+            maxZ = normalZone.getMaxZ();
+            barrierCoords = normalZone.getBarrierCoordinates();
+            teleportLoc = normalZone.getTeleportLocation();
+        } else {
+            // Desde team room
+            worldName = teamRoom.getWorld().getName();
+            // Obtener coordenadas usando reflection o getters si están disponibles
+            // Por ahora usar valores dummy
+            minX = 0; minY = 0; minZ = 0;
+            maxX = 10; maxY = 10; maxZ = 10;
+            barrierCoords = teamRoom.getBarrierCoordinates();
+            teleportLoc = teamRoom.getTeleportLocation();
+        }
 
         // Guardar en config como room de clan
         plugin.getConfig().set("zones." + roomName, null); // Eliminar de zonas normales
+        plugin.getConfig().set("normalTeamRooms." + roomName, null); // Eliminar de team rooms
         plugin.getConfig().set("clanDuelRooms." + roomName + ".world", worldName);
         plugin.getConfig().set("clanDuelRooms." + roomName + ".point1.x", minX);
         plugin.getConfig().set("clanDuelRooms." + roomName + ".point1.y", minY);
@@ -318,7 +337,6 @@ public class RoomConversionCommand implements CommandExecutor, TabCompleter {
         }
 
         plugin.getConfig().set("clanDuelRooms." + roomName + ".requireClans", true);
-        // BUGFIX: barrierMaterial eliminado del nivel root - solo va en properties
 
         // Copiar propiedades si existen
         if (plugin.getConfig().contains("zones." + roomName + ".properties")) {

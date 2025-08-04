@@ -169,13 +169,13 @@ admin:
   barrierCheckEnabled: "&aVerificación de barreras habilitada."
   barrierCheckDisabled: "&cVerificación de barreras deshabilitada."
   debug: "&eInformación de depuración: {info}"
-  # BUGFIX: Unificar placeholders usando {room} consistentemente
   keepInventorySet: "{prefix} &aKeep Inventory {value} para la room {room}."
   combatLogSet: "{prefix} &aCombat Log {value} para la room {room}."
   barrierMaterialSet: "{prefix} &aMaterial de barrera cambiado a {material} para la room {room}."
   effectAdded: "{prefix} &aEfecto {effect} (Nivel {level}) añadido a la room {room}."
   effectRemoved: "{prefix} &aEfecto {effect} eliminado de la room {room}."
   effectsCleared: "{prefix} &aTodos los efectos eliminados de la room {room}."
+  preventBlocksSet: "{prefix} &aPrevención de bloques {value} para la room &b{zone}&a."
 
 # Mensajes de error
 error:
@@ -190,6 +190,9 @@ error:
   inventoryFull: "&cTu inventario está lleno."
   notInZone: "&cNo estás en una zona."
   noActiveBets: "&cNo tienes apuestas activas."
+  conversionFailed: "{prefix} &cError al convertir la room. Verifica la consola para más detalles."
+  roomNotFound: "{prefix} &cNo se encontró la room &f{zone}&c."
+  invalidRoomType: "{prefix} &cTipo de room inválido. Usa: normal, clan o team."
 
 # Mensajes de comandos
 command:
@@ -211,7 +214,6 @@ cannotPlaceBlocksInRoom: "{prefix} &cNo puedes colocar bloques en esta room."
 # Nuevos mensajes uwu
 
 # Mensajes para comandos de room
-teleportToZone: "{prefix} &aTe has teletransportado a la room {room}."
 zoneRenamed: "{prefix} &aLa room {oldName} ha sido renombrada a {newName}."
 commandBlockedInCombat: "{prefix} &cLos comandos están bloqueados durante el combate."
 receivedItemsFromCombatLeave: "{prefix} &aHas recibido los ítems de {player} porque abandonó el combate."
@@ -239,5 +241,7 @@ admin.preventBlocksSet: "{prefix} &aProtección contra bloques {value} para la r
 
 # NEW: Mensajes para team rooms
 friendlyFireBlocked: "{prefix} &c¡No puedes atacar a tu compañero de equipo {teammate} del {team}!"
-teamRoomCountdown: "{prefix} &e⏰ La barrera se abrirá en &c{time} &esegundos."
-teamRoomWinner: "{prefix} &a🏆 ¡{team} ha ganado la batalla en {room}!"
+
+teamRoom:
+  countdown: "{prefix} &e⏰ La barrera se abrirá en &c{time} &esegundos."
+  winner: "{prefix} &a🏆 ¡{team} ha ganado la batalla en {room}!"

@@ -373,19 +373,45 @@ public class NormalTeamRoom {
         barrierMaxY = Math.max(by1, by2);
         barrierMaxZ = Math.max(bz1, bz2);
     }
-    
+
     /**
-     * Aplica efectos de poción a un jugador
+     * Aplica los efectos de poción a un jugador
      */
     private void applyEffectsToPlayer(Player player) {
         if (player == null || !player.isOnline()) return;
-        
+
         removeEffectsFromPlayer(player);
-        
+
+        // BUGFIX: Verificar que properties no sea null
+        if (properties == null) {
+            properties = new ZoneProperties();
+        }
+
         List<PotionEffect> effects = properties.createPotionEffects();
         for (PotionEffect effect : effects) {
             player.addPotionEffect(effect);
         }
+    }
+
+    /**
+     * Verifica si el keep inventory está activado para esta zona
+     */
+    public boolean isKeepInventoryEnabled() {
+        return properties != null && properties.isKeepInventory();
+    }
+
+    /**
+     * Verifica si el combat log está activado para esta zona
+     */
+    public boolean isCombatLogEnabled() {
+        return properties != null && properties.isCombatLog();
+    }
+
+    /**
+     * Verifica si está bloqueada la colocación de bloques
+     */
+    public boolean isBlockPlacementPrevented() {
+        return properties != null && properties.isPreventBlockPlacement();
     }
     
     /**
