@@ -1,0 +1,80 @@
+name: ZonePlugin
+main: mp.kenimon.ZonePlugin
+version: 1.0
+author: kenimon
+description: Plugin para gestionar zonas con límite de jugadores y cooldown.
+api-version: 1.20 # Cambia esto a la versión de tu servidor (ej. 1.18, 1.19, etc.)
+
+depend: [Vault]
+softdepend: [PlaceholderAPI, UltimateClans, DeluxeCombat, PvPManager]
+
+commands:
+  zoneplugin:
+    description: Comando principal del plugin
+    usage: /zoneplugin reload
+  zoneconvert:
+    description: Convierte una room entre normal y de clanes
+    usage: /zoneconvert <nombre> <normal|clan>
+    permission: zoneplugin.admin
+  apostar:
+    description: Abre el menú de apuestas
+    usage: /apostar
+  zonewand:
+    description: Obtiene una herramienta para crear zonas
+    usage: /zonewand [normal|clan]
+    permission: zoneplugin.create
+  zonecreate:
+    description: Crea una zona con la selección actual
+    usage: /zonecreate <nombre>
+    permission: zoneplugin.create
+  zonedelete:
+    description: Elimina una zona existente
+    usage: /zonedelete <nombre> [normal|clan]
+    permission: zoneplugin.create
+  zonemode:
+    description: Cambia el modo de selección del hacha
+    usage: /zonemode <main|barrier|teleport>
+    permission: zoneplugin.create
+  zoneedit:
+    description: Edita una zona existente
+    usage: /zoneedit <nombre> [normal|clan]
+    permission: zoneplugin.create
+  zonesave:
+    description: Guarda los cambios en una zona en edición
+    usage: /zonesave
+    permission: zoneplugin.create
+  zonecancel:
+    description: Cancela la creación o edición de una zona
+    usage: /zonecancel
+    permission: zoneplugin.create
+  zonepropiedades:
+    description: Configura propiedades avanzadas de una zona
+    usage: /zonepropiedades <nombre> <propiedad> [valor]
+    permission: zoneplugin.admin
+  kr:
+    description: Comando principal abreviado para ZonePlugin
+    usage: /kr <subcomando> [argumentos]
+    permission: zoneplugin.use
+    aliases: [zone, zonas]
+  zonetp:
+    description: Teletransportarse a una room
+    usage: /zonetp <nombre>
+  zonerename:
+    description: Renombra una room existente
+    usage: /zonerename <nombre_actual> <nuevo_nombre> [normal|clan]
+    permission: zoneplugin.admin
+
+
+permissions:
+  zoneplugin.create:
+    description: Permite al jugador crear zonas
+    default: op
+  zoneplugin.admin:
+    description: Permite al jugador administrar zonas
+    default: op
+  zoneplugin.staff:
+    description: Permite al jugador ignorar restricciones de zonas
+    default: op
+    children:
+      zoneplugin.create: true
+      zoneplugin.admin: true

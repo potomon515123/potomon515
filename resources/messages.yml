@@ -1,0 +1,243 @@
+# Prefijo del plugin - Usado como formato estándar para todos los mensajes
+prefix: "&x&4&1&A&B&F&F&lR&x&3&9&A&6&F&D&lO&x&3&2&A&2&F&A&lO&x&2&A&9&D&F&8&lM&x&2&F&A&3&F&F&lS&x&2&F&A&3&F&F&l &7» "
+
+# Mensajes de zonas
+messages:
+  # BUGFIX: Unificar placeholders usando {room} consistentemente
+  enterZone: "{prefix} &aHas entrado a la room {room}."
+  exitZone: "{prefix} &eHas salido de la room {room}."
+  zoneCooldown: "{prefix} &cLa room {room} está en cooldown."
+  zoneFull: "{prefix} &cLa room {room} ya tiene el máximo de jugadores."
+  zoneOverflow: "{prefix} &cRoom llena, has sido teletransportado."
+  playerDeath: "{prefix} &cHas muerto en la room {room}."
+
+  # Mensajes de barrera
+  cooldownCountdown: "{prefix} &cLa barrera se romperá en {time}..."
+  barrierRemoved: "{prefix} &aLa barrera ha sido removida."
+  barrierActivated: "{prefix} &aLa barrera ha sido activada."
+  playerLeftCountdown: "{prefix} &eEl jugador ha abandonado la room. La barrera se romperá en {time} segundos."
+  combatPlayerLeftCountdown: "{prefix} &cEl jugador ha huido tras combatir. La barrera se romperá en {time} segundos."
+  touchingBarrierTeleport: "{prefix} &eHas tocado la barrera y has sido teletransportado fuera de la room {room}."
+  deathBarrierCountdown: "{prefix} &cLa barrera se romperá en {time}..."
+  barrierRemovedPlayerLeft: "{prefix} &eLa barrera ha sido removida porque el otro jugador abandonó la zona."
+  # Nuevos mensajes para cancelación de countdown
+  countdownCanceled: "{prefix} &aEl countdown ha sido cancelado porque entró otro jugador a la room {room}."
+  roomReactivated: "{prefix} &aLa room {room} ha sido reactivada y el combate puede continuar."
+
+  # Mensajes de clanes
+  clanRoomEnter: "{prefix} &aTe has unido a la room de clanes."
+  clanRoomNoClan: "{prefix} &cNo tienes un clan, no puedes entrar a la room de clanes."
+  clanRoomOverflow: "{prefix} &cRoom llena o hay 2 jugadores en tu clan ya en las rooms."
+  clanRoomExit: "{prefix} &eHas salido de la room de clanes."
+  clanRoomCountdown: "{prefix} &cLa barrera se romperá en {time}..."
+  clanRoomCountdown15: "{prefix} &cQuedastes solo tu asi que. La barrera se romperá en {time}..."
+  clanRoomBarrierRemoved: "{prefix} &aLa barrera se ha roto, ya puede entrar otro clan."
+  clanRoomNotFull: "{prefix} &cEl combate comenzará cuando haya {requiredPlayers} jugadores ({playersPerClan} de cada clan)."
+  clanRoomReady: "{prefix} &a¡La sala está completa! La batalla comenzará."
+
+  # Mensajes de combate
+  combatResult: "{prefix} &e¡El jugador &b{winner} &eha derrotado a &c{loser}&e!"
+  cannotAttackInRoom: "{prefix} &cNo puedes atacar a jugadores dentro de una zona protegida."
+
+  # Mensajes de apuestas
+  betRegistered: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aPuesta registrada en el slot {slot}."
+  alreadyBet: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cYa tienes una apuesta registrada. Usa el botón de cancelar para cambiarla."
+  betCancelled: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cHas cancelado tu apuesta. Tu ítem ha sido devuelto."
+  betWon: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &a¡Tu apuesta por {player} ha ganado!"
+  betLost: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cHas perdido tu apuesta por {player}. Tu ítem se ha perdido."
+  betReturned: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aTu apuesta ha sido devuelta porque ganaste."
+  betPlayerLeft: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &eEl jugador {player} ha abandonado la room. Tu apuesta ha sido devuelta."
+  betPlayerLeftBroadcast: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &6El jugador {player} ha abandonado la room {room}. Las apuestas por este jugador han sido devueltas."
+  betPlayerLeftCheck: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aVerificando apuestas pendientes en la room {room}..."
+  betObsoleteFound: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aEncontrada apuesta obsoleta para {player}, devolviendo..."
+  betWonPlayerLeft: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &a¡Has ganado la apuesta! El otro jugador abandonó la room."
+  betPlayerLeftReturn: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &eTu apuesta por {player} ha sido devuelta porque abandonó la room."
+  noActiveRooms: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cNo hay rooms activas para apostar."
+  notEnoughPlayersForBetting: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cNo hay suficientes jugadores en la room para apostar."
+
+  # Mensajes de creación/edición de zonas
+  zoneCreated: "{prefix} &aZona '{name}' creada exitosamente."
+  zoneDeleted: "{prefix} &aZona '{name}' eliminada exitosamente."
+  zoneEdited: "{prefix} &aZona '{name}' editada exitosamente."
+  zonePointSelected: "{prefix} &aPunto {point} seleccionado en: {location}"
+  zoneBarrierPointSelected: "{prefix} &aPunto {point} de barrera seleccionado en: {location}"
+  zoneTeleportPointSelected: "{prefix} &aPunto de teleporte seleccionado en: {location}"
+  zoneModeChanged: "{prefix} &aModo cambiado a: {mode}"
+  zoneNeedsPoints: "{prefix} &cNecesitas seleccionar dos puntos antes de crear una zona."
+  zoneAlreadyExists: "{prefix} &cYa existe una zona con ese nombre."
+  zoneNotFound: "{prefix} &cNo se encontró la zona especificada."
+  zoneEditStarted: "{prefix} &aHas comenzado a editar la zona '{name}'."
+
+# Sección para placeholders
+placeholder:
+  naValue: "&7N/A"
+
+  # formatos para estadísticas por tipo de room
+  normalKillFormat: "&bHas matado a &a{kills} &bjugadores en rooms normales."
+  clanKillFormat: "&bHas matado a &a{kills} &bjugadores en rooms de clanes."
+  normalDeathFormat: "&bHas muerto &c{deaths} &bveces en rooms normales."
+  clanDeathFormat: "&bHas muerto &c{deaths} &bveces en rooms de clanes."
+  normalWinFormat: "&bHas ganado &a{wins} &bveces en rooms normales."
+  clanWinFormat: "&bHas ganado &a{wins} &bveces en rooms de clanes."
+  normalLossFormat: "&bHas perdido &c{losses} &bveces en rooms normales."
+  clanLossFormat: "&bHas perdido &c{losses} &bveces en rooms de clanes."
+
+  # Formatos para rankings de rooms normales
+  topNormalWinsFormat: "&6{position}. &e{player} &7- &a{wins} victorias"
+  topNormalKillsFormat: "&6{position}. &e{player} &7- &c{kills} kills"
+  topNormalDeathsFormat: "&6{position}. &e{player} &7- &c{deaths} muertes"
+
+  # Formatos para rankings de rooms de clanes
+  topClanWinsFormat: "&5{position}. &d{player} &7- &a{wins} victorias"
+  topClanKillsFormat: "&5{position}. &d{player} &7- &c{kills} kills"
+  topClanDeathsFormat: "&5{position}. &d{player} &7- &c{deaths} muertes"
+
+# Mensajes para cuando se registra una victoria/derrota
+stats:
+  win: "&aHas ganado un combate en {room}. Llevas {wins} victorias en rooms {type}."
+  loss: "&cHas perdido un combate en {room}. Llevas {losses} derrotas en rooms {type}."
+  kill: "&aHas eliminado a {player} en {room}. Llevas {kills} kills en rooms {type}."
+  death: "&cHas sido eliminado por {player} en {room}. Llevas {deaths} muertes en rooms {type}."
+  typeNormal: "normales"
+  typeClan: "de clanes"
+
+# Sección para mensajes específicos de apuestas
+bets:
+  winMessage: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &a¡Ganaste la apuesta en la room!"
+  loseMessage: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cPerdiste la apuesta en la room."
+  receivedItems: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aRecibiste {amount}x {item} de la apuesta perdedora."
+  lostItems: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cPerdiste {amount}x {item} en esta apuesta."
+  noValidTarget: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cNo hay jugadores válidos para apostar en esta sala."
+  targetNotInRoom: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cEl jugador objetivo ya no está en la sala."
+  itemReturned: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aTu ítem {item} ha sido devuelto a tu inventario."
+  inventoryFull: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &cTu inventario está lleno. El ítem se ha dejado caer al suelo."
+  betOnTeam: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aHas apostado por el equipo {team}."
+  betOnPlayer: "&x&3&7&F&F&2&C&lA&x&4&1&F&F&2&B&lP&x&4&C&F&F&2&9&lU&x&5&6&F&F&2&8&lE&x&6&1&F&F&2&6&lS&x&6&B&F&F&2&5&lT&x&7&6&F&F&2&3&lA&x&8&0&F&F&2&2&lS &7» &aHas apostado por el jugador {player}."
+
+# Sección para el sistema de apuestas
+bettingSystem:
+  compensationMessage: "&6Has recibido &e{amount}&6 de compensación ya que no pudimos distribuir los ítems apostados."
+  cannotBetOnSelf: "&cNo puedes apostar por ti mismo."
+  betPlaced: "&aApuesta registrada en el slot {slot}."
+  betCancelled: "&cHas cancelado tu apuesta. Tu ítem ha sido devuelto."
+  noBetFound: "&cNo se encontró una apuesta registrada."
+  alreadyBet: "&cYa tienes una apuesta registrada. Usa el botón de cancelar para cambiarla."
+  teamAlreadySelected: "&cYa seleccionaste el equipo {team}. No puedes apostar en ambos."
+  betWon: "&a¡Tu apuesta por {player} ha ganado!"
+  betLost: "&cTu apuesta por {player} ha perdido."
+  receivedLoot: "&a¡Has recibido un botín de {item} como recompensa por tu apuesta ganadora!"
+  receivedExtraLoot: "&a¡Has recibido un botín extra de {item}!"
+  betReturned: "&aTu apuesta ha sido devuelta porque ganaste."
+  slotSelected: "&aSlot {slot} seleccionado. Ahora, haz clic en un ítem de tu inventario para apostar."
+  guiTitle: "&8Panel de Apuestas: {room}"
+  cancelButtonName: "&c&lCancelar Apuesta"
+  cancelButtonLore: "&7Haz clic para cancelar tu apuesta\n&7y recuperar tu ítem"
+  teamBlueTitle: "&9Equipo Azul"
+  teamRedTitle: "&cEquipo Rojo"
+  depositItemHere: "&eColoca tu apuesta aquí"
+  currentBetLore: "&7Apuesta actual: &f{item}"
+  noBetLore: "&7No hay apuesta"
+  yourBet: "&aTu apuesta: &f{item}"
+
+# Mensajes relacionados con las salas de apuestas
+bettingRoom:
+  emptyRoom: "&eLas apuestas de la room {room} han sido devueltas porque la sala quedó vacía."
+  playerLeft: "&eLas apuestas de la room {room} han sido devueltas porque un jugador abandonó el combate."
+  yourBetReturned: "&eTu apuesta ha sido devuelta."
+  combatEnded: "&aEl combate ha finalizado. Se están procesando las apuestas..."
+  winnerAnnouncement: "&a¡{winner} ha ganado el combate!"
+  distributingRewards: "&6Distribuyendo recompensas a los ganadores..."
+  noWinningBets: "&cNadie apostó por el ganador. Todas las apuestas se han perdido."
+  singleWinner: "&a¡{player} ha ganado todas las apuestas!"
+  multipleWinners: "&aLas recompensas se han dividido entre {count} ganadores."
+
+  # BUGFIX: Unificar placeholders usando {room} consistentemente
+barrier:
+  playerTouching: "&cHas tocado una barrera de la room {room}."
+  teleporting: "&eTeletransportándote fuera de la barrera..."
+  activating: "&aActivando barrera en la room {room}..."
+  deactivating: "&eDesactivando barrera en la room {room}..."
+  blockBroken: "&cNo puedes romper los bloques de la barrera."
+  blockPlaced: "&cNo puedes colocar bloques junto a la barrera."
+
+# Mensajes administrativos
+admin:
+  reload: "&aZonePlugin recargado exitosamente."
+  configSaved: "&aConfiguración guardada exitosamente."
+  databaseConnected: "&aConexión a la base de datos establecida."
+  databaseError: "&cError en la conexión a la base de datos: {error}"
+  barrierCheckEnabled: "&aVerificación de barreras habilitada."
+  barrierCheckDisabled: "&cVerificación de barreras deshabilitada."
+  debug: "&eInformación de depuración: {info}"
+  # BUGFIX: Unificar placeholders usando {room} consistentemente
+  keepInventorySet: "{prefix} &aKeep Inventory {value} para la room {room}."
+  combatLogSet: "{prefix} &aCombat Log {value} para la room {room}."
+  barrierMaterialSet: "{prefix} &aMaterial de barrera cambiado a {material} para la room {room}."
+  effectAdded: "{prefix} &aEfecto {effect} (Nivel {level}) añadido a la room {room}."
+  effectRemoved: "{prefix} &aEfecto {effect} eliminado de la room {room}."
+  effectsCleared: "{prefix} &aTodos los efectos eliminados de la room {room}."
+
+# Mensajes de error
+error:
+  generalError: "&cHa ocurrido un error: {error}"
+  invalidPermission: "&cNo tienes permiso para usar este comando."
+  invalidArgument: "&cArgumento inválido: {arg}"
+  playerNotFound: "&cJugador no encontrado: {player}"
+  # BUGFIX: Unificar placeholders usando {room} consistentemente
+  zoneNotFound: "&cRoom no encontrada: {room}"
+  invalidZone: "&cRoom inválida: {room}"
+  databaseError: "&cError en la base de datos: {error}"
+  inventoryFull: "&cTu inventario está lleno."
+  notInZone: "&cNo estás en una zona."
+  noActiveBets: "&cNo tienes apuestas activas."
+
+# Mensajes de comandos
+command:
+  help: "&aUso: {command} {args}"
+  description: "&7{description}"
+  success: "&aComando ejecutado exitosamente."
+  failed: "&cError al ejecutar el comando: {error}"
+  notPlayer: "&cEste comando solo puede ser usado por jugadores."
+  invalidArgs: "&cArgumentos inválidos. Uso correcto: {usage}"
+
+# Mensajes para keepInventory y combatLog y bloques
+keepInventoryActive: "{prefix} &aTu inventario se ha mantenido debido a que esta room tiene keep inventory activado."
+combatLogWarning: "{prefix} &c¡Estás en combate! Si sales de la room, morirás."
+combatLogDeath: "{prefix} &c¡{player} ha muerto por abandonar la room durante el combate!"
+combatLogActivated: "{prefix} &c¡Combat Log activado! Si sales de la room antes que {opponent}, morirás."
+combatLogDefeat: "{prefix} &c¡Has perdido el combate por abandonar la room! Tus ítems han sido transferidos a {opponent}."
+cannotPlaceBlocksInRoom: "{prefix} &cNo puedes colocar bloques en esta room."
+
+# Nuevos mensajes uwu
+
+# Mensajes para comandos de room
+teleportToZone: "{prefix} &aTe has teletransportado a la room {room}."
+zoneRenamed: "{prefix} &aLa room {oldName} ha sido renombrada a {newName}."
+commandBlockedInCombat: "{prefix} &cLos comandos están bloqueados durante el combate."
+receivedItemsFromCombatLeave: "{prefix} &aHas recibido los ítems de {player} porque abandonó el combate."
+itemsTransferredOnCombatLeave: "{prefix} &cTus ítems han sido transferidos a {player} por abandonar el combate."
+
+# Nuevos mensajes para rooms 4v4
+team4vs4Complete: "{prefix} &aEl equipo está completo con 4 jugadores."
+room4vs4Ready: "{prefix} &a¡La room 4v4 está completa! El combate comenzará."
+waitingForMorePlayers: "{prefix} &eSe necesitan más jugadores para iniciar el combate ({current}/{required})."
+pvpBlockedUntilFull: "{prefix} &cEl PvP está bloqueado hasta que la room esté completa."
+
+# Mensajes de error
+error.zoneAlreadyExists: "{prefix} &cYa existe una room con el nombre {name}."
+
+# Mensajes para rooms sin clanes
+normalRoomEnter: "{prefix} &aTe has unido al equipo {team} en la room {room}."
+normalRoomExit: "{prefix} &eHas salido de la room {room}."
+normalRoomFull: "{prefix} &cLa room {room} está llena."
+normalRoomReady: "{prefix} &a¡La room está completa! El combate comenzará."
+pvpBlockedUntilFull: "{prefix} &cNo puedes atacar hasta que la room esté completa ({current}/{required})."
+teleportToZone: "{prefix} &aTe has teletransportado a la room {room}."
+
+# BUGFIX: Unificar placeholders usando {room} consistentemente
+admin.preventBlocksSet: "{prefix} &aProtección contra bloques {value} para la room {room}."
+
+# NEW: Mensajes para team rooms
+friendlyFireBlocked: "{prefix} &c¡No puedes atacar a tu compañero de equipo {teammate} del {team}!"
+teamRoomCountdown: "{prefix} &e⏰ La barrera se abrirá en &c{time} &esegundos."
+teamRoomWinner: "{prefix} &a🏆 ¡{team} ha ganado la batalla en {room}!"

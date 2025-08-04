@@ -1,0 +1,221 @@
+# Configuración general del plugin
+# BUGFIX: Valores por defecto más claros y documentados
+allowedPlayers: 2  # Jugadores por defecto si no se especifica en la zona
+cooldownTime: 5   # Tiempo de cooldown en segundos al salir de una zona
+deathBarrierCooldown: 10      # Tiempo para romper barrera tras muerte en rooms normales
+clanDeathBarrierCooldown: 20  # Tiempo para romper barrera tras muerte en rooms de clanes
+
+# NEW: Configuración específica para rooms normales con equipos (2v2/4v4)
+normalTeamRooms:
+  cooldownTime: 5             # Tiempo de cooldown específico para team rooms
+  deathBarrierCooldown: 10    # Tiempo para romper barrera tras muerte en team rooms
+  friendlyFireEnabled: false  # Si está habilitado el fuego amigo entre equipos
+  autoBalanceTeams: true      # Auto-balancear equipos al entrar jugadores
+
+# NEW: Modo debug para mensajes de consola
+debug:
+  enabled: false              # Activar/desactivar mensajes de debug
+  components:
+    teamAssignment: true      # Debug de asignación de equipos
+    roomEvents: true          # Debug de eventos de rooms
+    barriers: true            # Debug de barreras
+    pvp: true                 # Debug de PvP y friendly fire
+    betting: false            # Debug del sistema de apuestas
+    message-system: true      # Debug del sistema de mensajes y prefix
+
+# NUEVO: Anti-bug del cristal/barrera
+barrierAntiGlitch:
+  enabled: true  # Si está habilitado el teletransporte automático al tocar la barrera
+  checkInterval: 10  # Interval en ticks para verificar colisiones (10 = cada 0.5 segundos)
+
+# Configuración del sistema de apuestas
+betting:
+  enabled: true  # BUGFIX: Permitir desactivar el sistema de apuestas
+  compensationAmount: 1000  # Cantidad de dinero de compensación si hay errores
+
+  # BUGFIX: Configuración de timeout para apuestas
+  timeouts:
+    maxBetTime: 300  # Máximo tiempo (segundos) que puede durar una apuesta sin resolverse
+    cleanupInterval: 600  # Intervalo de limpieza de apuestas obsoletas
+
+  # Configuración de la interfaz de apuestas
+  gui:
+    title: "&8Panel de Apuestas: {room}"
+    rows: 4
+    deposit:
+      name: "&eColoca tu apuesta aquí"
+      lore:
+        - "&7Haz clic para depositar tu apuesta"
+    cancel:
+      slot: 4
+      name: "&c&lCancelar Apuesta"
+      lore:
+        - "&7Haz clic para cancelar tu apuesta"
+        - "&7y recuperar tu ítem"
+    team:
+      blue:
+        name: "&9Equipo Azul"
+      red:
+        name: "&cEquipo Rojo"
+
+# BUGFIX: Configuración mejorada para bloqueo de comandos
+combat:
+  blockCommandsInCombat: true
+  allowedCommandsInCombat:
+    - tell
+    - msg
+    - r
+    - reply
+    - helpop
+    - adminchat
+    - staffchat
+  # BUGFIX: Añadir configuración para detección de combate
+  combatTagDuration: 15  # Segundos que dura el tag de combate
+  
+# Configuración para transferencia de ítems  
+items:
+  transferItemsOnCombatLeave: true
+  # BUGFIX: Configuración adicional para manejo de ítems
+  dropItemsOnFullInventory: true  # Si debe tirar ítems al suelo si el inventario está lleno
+  protectedSlots: []  # Slots del inventario que no se transferirán (ej: [0, 1, 8])
+
+# Configuración de zonas
+zones:
+  zona1:
+    world: world
+    roomMode: traditional  # NUEVO: Especificar que es room 1v1 normal
+    point1:
+      x: 91
+      y: 75
+      z: 39
+    point2:
+      x: 101
+      y: 69
+      z: 47
+    barrier:
+      point1:
+        x: 190
+        y: -12
+        z: -182
+      point2:
+        x: 180
+        y: -9
+        z: -182
+    teleport:
+      x: 200
+      y: 65
+      z: 200
+    properties:
+      keepInventory: false
+      combatLog: false
+      barrierMaterial: GLASS
+      effects:
+        speed:
+          level: 1
+          ambient: true
+          particles: true
+          icon: true
+  poto:
+    world: world
+    roomMode: traditional  # NUEVO: Especificar que es room 1v1 normal
+    point1:
+      x: 129.0
+      y: 89.0
+      z: 73.0
+    point2:
+      x: 107.0
+      y: 84.0
+      z: 88.0
+    barrier:
+      point1:
+        x: 107.0
+        y: 90.0
+        z: 73.0
+      point2:
+        x: 107.0
+        y: 84.0
+        z: 88.0
+    teleport:
+      x: 103.0
+      y: 85.0
+      z: 81.0
+    properties:
+      keepInventory: true
+      combatLog: false
+      barrierMaterial: RED_STAINED_GLASS
+      effects:
+        strength:
+          level: 1
+          ambient: true
+          particles: true
+          icon: true
+
+  # EJEMPLO: Room 2v2 con configuración correcta
+  rooms2vs2:
+    world: world
+    roomMode: normal_2v2
+    useTeams: true  # IMPORTANTE: Habilitar equipos automáticos
+    allowedPlayers: 4
+    playersPerTeam: 2
+    point1:
+      x: 200
+      y: 60
+      z: 200
+    point2:
+      x: 220
+      y: 70
+      z: 220
+    barrier:
+      point1:
+        x: 200
+        y: 60
+        z: 200
+      point2:
+        x: 220
+        y: 70
+        z: 220
+    teleport:
+      x: 210
+      y: 65
+      z: 210
+    properties:
+      keepInventory: false
+      combatLog: false
+      barrierMaterial: GLASS
+      effects: {}
+
+  # EJEMPLO: Room 4v4 con configuración correcta
+  rooms4vs4:
+    world: world
+    roomMode: normal_4v4
+    useTeams: true  # IMPORTANTE: Habilitar equipos automáticos
+    allowedPlayers: 8
+    playersPerTeam: 4
+    point1:
+      x: 300
+      y: 60
+      z: 300
+    point2:
+      x: 330
+      y: 70
+      z: 330
+    barrier:
+      point1:
+        x: 300
+        y: 60
+        z: 300
+      point2:
+        x: 330
+        y: 70
+        z: 330
+    teleport:
+      x: 315
+      y: 65
+      z: 315
+    properties:
+      keepInventory: false
+      combatLog: false
+      barrierMaterial: BLUE_STAINED_GLASS
+      effects: {}
+
+clanDuelRooms: {}

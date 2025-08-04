@@ -1,0 +1,5 @@
+# ZonePlugin - Configuración de licencia
+# Ingresa tu clave de licencia y reinicia el servidor
+
+license:
+  key: ""  # Ingresa tu clave de licencia aquí
